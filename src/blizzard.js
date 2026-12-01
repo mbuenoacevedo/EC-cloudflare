@@ -66,7 +66,11 @@ export async function apiRawResponse(env, path, options = {}) {
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!response.ok) throw new Error(`Blizzard API devolvió ${response.status} en ${path}`);
+  if (!response.ok) {
+    const err = new Error(`Blizzard API devolvió ${response.status} en ${path}`);
+    err.status = response.status;
+    throw err;
+  }
   return response;
 }
 

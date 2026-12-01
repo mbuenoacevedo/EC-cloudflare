@@ -196,6 +196,7 @@ function emptyState() {
     version: 2,
     queue: [],
     failed: [],
+    skipped: [],
     marketCursor: 0,
     turn: 'item',
     indexedItems: 0,
@@ -604,9 +605,24 @@ function removeQueueEntry(state, entry) {
   state.queue = (state.queue || []).filter((value) => queueId(value) !== key);
 }
 
-function markFailure(state, entry, message) {
+function markFailure(state, entry, error) {
+  const message = String(error?.message || error || 'Error');
+  const status = Number(error?.status);
+  // 404/410 = el objeto/mascota ya no existe en la API de Blizzard: no tiene
+  // sentido reintentar ni dejar la cola atascada.
+  if (status === 404 || status === 410) {
+    removeQueueEntry(state, entry);
+    state.skipped = [...(state.skipped || []), {
+      kind: entry.kind,
+      id: entry.id,
+      status,
+      error: message,
+      skippedAt: new Date().toISOString(),
+    }].slice(-200);
+    return true;
+  }
   entry.attempts = Number(entry.attempts || 0) + 1;
-  entry.lastError = String(message || 'Error');
+  entry.lastError = message;
   if (entry.attempts < MAX_FAILURES) return false;
   removeQueueEntry(state, entry);
   state.failed = [...(state.failed || []), {
@@ -755,7 +771,7 @@ export async function processDynamicIndex(env, indexer) {
     if (entry.kind === 'pet') await stepPet(env, indexer, entry);
     else await stepItem(env, indexer, entry);
   } catch (error) {
-    const dropped = markFailure(state, entry, error?.message || String(error));
+    const dropped = markFailure(state, entry, error);
     state.lastError = `${entry.kind}:${entry.id}: ${error?.message || String(error)}`;
     indexer.dirty = true;
     if (dropped) indexer.queueIds.delete(queueId(entry));
