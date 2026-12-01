@@ -1,0 +1,14 @@
+{
+  "_source": "https://wago.tools/db2/ItemBonus/csv",
+  "_note": "Bonos de objetos antiguos identificados en la tabla ItemBonus de wago.tools. Para estos bonos el nivel de la subasta es el valor del modificador de tipo 9, con tope 80.",
+  "_signatures": {
+    "3655": "Type 13 (1073/300/24/5063)",
+    "4790": "Type 51 (125/0) + Type 27 (6243/0/1000)",
+    "4791": "Type 50 (6682) + Type 9 (5/200)",
+    "4792": "Type 9 (6/200) + Type 50 (6683)",
+    "13615": "Type 9 (5/200)",
+    "13617": "Type 51 (125/300) + Type 27 (6243/0/1000)",
+    "13618": "Type 51 (126/200) + Type 3 (3) + Type 27 (6243/0/1000)"
+  },
+  "ids": [3655, 4790, 4791, 4792, 13615, 13617, 13618]
+}

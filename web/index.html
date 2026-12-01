@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethereal Consortium — Casa de subastas de WoW</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/i18n.js" defer></script>
+</head>
+<body>
+  <section class="hero-banner" aria-label="Ethereal Consortium">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-locale">
+      <label class="hero-globe" for="localeSelect" title="Idioma" aria-label="Idioma"
+             data-i18n-title="language" data-i18n-aria="language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18"></path>
+          <path d="M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9z"></path>
+        </svg>
+      </label>
+      <select id="localeSelect" aria-label="Idioma" data-i18n-aria="language">
+        <option value="es_ES">Español (España)</option>
+        <option value="es_MX">Español (México)</option>
+        <option value="en_US">English (US)</option>
+        <option value="fr_FR">Français</option>
+        <option value="de_DE">Deutsch</option>
+        <option value="it_IT">Italiano</option>
+        <option value="pt_BR">Português (BR)</option>
+        <option value="ru_RU">Русский</option>
+        <option value="ko_KR">한국어</option>
+        <option value="zh_CN">简体中文</option>
+        <option value="zh_TW">繁體中文</option>
+      </select>
+    </div>
+    <div class="hero-content">
+      <div class="hero-crest" role="img" aria-label="Ethereal Consortium">
+        <svg class="hero-crest-coin" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="ecRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#55c9ff"></stop>
+              <stop offset="0.52" stop-color="#b98cff"></stop>
+              <stop offset="1" stop-color="#ff52d7"></stop>
+            </linearGradient>
+            <linearGradient id="ecLetters" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff9bea"></stop>
+              <stop offset="0.44" stop-color="#fff4ff"></stop>
+              <stop offset="0.56" stop-color="#fff4ff"></stop>
+              <stop offset="1" stop-color="#9fe4ff"></stop>
+            </linearGradient>
+            <radialGradient id="ecFace" cx="50%" cy="38%" r="70%">
+              <stop offset="0" stop-color="#1d2b5c"></stop>
+              <stop offset="0.6" stop-color="#111635"></stop>
+              <stop offset="1" stop-color="#080b1c"></stop>
+            </radialGradient>
+            <filter id="ecGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"></feGaussianBlur>
+              <feMerge>
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+              </feMerge>
+            </filter>
+            <filter id="ecTextGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3.4"></feGaussianBlur>
+            </filter>
+          </defs>
+          <circle cx="64" cy="64" r="62" fill="url(#ecRim)" filter="url(#ecGlow)"></circle>
+          <circle cx="64" cy="64" r="56" fill="url(#ecFace)" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"></circle>
+          <circle cx="64" cy="64" r="49" fill="none" stroke="url(#ecRim)" stroke-width="1.2" opacity="0.85"></circle>
+          <path d="M26 64h9M93 64h9M64 26v9M64 93v9" stroke="url(#ecRim)" stroke-width="2.4" stroke-linecap="round" opacity="0.9"></path>
+          <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+             font-size="55" font-weight="800" letter-spacing="-2"
+             text-anchor="middle" dominant-baseline="central"
+             transform="translate(-3 -3)">
+            <text x="63" y="64" fill="none" stroke="#ff52d7" stroke-width="7"
+                  opacity="0.7" filter="url(#ecTextGlow)">EC</text>
+            <text x="63" y="64" fill="url(#ecLetters)" stroke="#050716" stroke-width="2.6"
+                  paint-order="stroke fill">EC</text>
+          </g>
+        </svg>
+        <span class="hero-crest-shine" aria-hidden="true"></span>
+      </div>
+      <h1>Ethereal Consortium</h1>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="panel controls" aria-label="Filtros de búsqueda" data-i18n-aria="searchFilters">
+      <div id="lastPriceUpdate" class="last-price-update" data-i18n="lastPriceUpdateLoading">Última actualización de precios: cargando…</div>
+      <div class="field">
+        <label for="realmSelect" data-i18n="realm">Reino</label>
+        <select id="realmSelect" disabled>
+          <option data-i18n="loadingRealms">Cargando reinos…</option>
+        </select>
+      </div>
+      <div class="field grow">
+        <label for="searchInput" data-i18n="searchItem">Buscar objeto</label>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" minlength="2" autocomplete="off"
+                 placeholder="Escribe al menos 2 caracteres, p. ej. Lingote de hierro"
+                 data-i18n-placeholder="searchPlaceholder">
+          <span id="searchSpinner" class="spinner" aria-hidden="true" hidden></span>
+          <div id="suggestBox" class="suggest-box" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div id="crossRealmBar" class="cross-realm-bar">
+        <div class="cross-realm-selection">
+          <span id="crossRealmIcon" class="cross-realm-icon" aria-hidden="true"></span>
+          <span id="crossRealmText"></span>
+        </div>
+        <button id="crossRealmButton" type="button" data-i18n="searchOtherRealms">Buscar en otros reinos</button>
+      </div>
+    </section>
+
+    <aside class="panel categories" aria-label="Categorías" data-i18n-aria="categories">
+      <div class="panel-head">
+        <h2 data-i18n="categories">Categorías</h2>
+        <button id="categorySearchButton" class="category-search-button" type="button"
+                data-i18n="searchCategory" disabled>Buscar</button>
+      </div>
+      <div class="category-list">
+        <div id="categoryTree"></div>
+      </div>
+    </aside>
+
+    <section class="panel results" aria-label="Resultados" data-i18n-aria="results">
+      <div class="panel-head">
+        <h2 data-i18n="results">Resultados</h2>
+        <span id="resultCount" class="muted"></span>
+      </div>
+      <div id="errorBox" class="error" role="alert" hidden></div>
+      <div class="table-scroll">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th data-i18n="item">Objeto</th>
+              <th class="num" data-sort="itemLevel" aria-sort="none"><button class="sort-button" type="button" data-sort="itemLevel"><span data-i18n="itemLevel">Item level</span> <span class="sort-indicator" aria-hidden="true"></span></button></th>
+              <th class="num" data-sort="price" aria-sort="none"><button class="sort-button" type="button" data-sort="price"><span data-i18n="minPrice">Precio mínimo</span> <span class="sort-indicator" aria-hidden="true"></span></button></th>
+              <th class="num" data-sort="quantity" aria-sort="none"><button class="sort-button" type="button" data-sort="quantity"><span data-i18n="quantity">Cantidad</span> <span class="sort-indicator" aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr><td colspan="4" class="empty" data-i18n="noResultsInitial">Elige un reino y busca un objeto para ver sus precios.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-foot">
+        <span id="snapshotInfo" class="muted" data-i18n="noSnapshot">Sin datos cargados.</span>
+      </div>
+    </section>
+
+    <section class="panel detail" aria-label="Detalle del objeto" data-i18n-aria="detailOfItem">
+      <div class="panel-head"><h2 data-i18n="detail">Detalle</h2></div>
+      <div id="detailContent" class="detail-empty">
+        <p data-i18n="selectItemDetail">Selecciona un objeto de la lista para ver sus subastas actuales.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footerReadonly">Solo consulta: esta herramienta nunca publica, compra ni modifica subastas.</span>
+    <span data-i18n="footerData">Datos: Blizzard Game Data API.</span>
+  </footer>
+
+  <div id="itemTooltip" class="item-tooltip" role="tooltip" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

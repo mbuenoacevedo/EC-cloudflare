@@ -1,0 +1,48 @@
+{
+  "name": "ec-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Puerto de Ethereal Consortium a Cloudflare Workers + Static Assets + R2 + KV",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "deploy": "wrangler deploy",
+    "secret": "wrangler secret put",
+    "generate:static": "node scripts/generate-static.cjs",
+    "generate:localize": "node scripts/generate-localize.cjs",
+    "generate:name": "node scripts/generate-name-index.mjs",
+    "generate:cat": "node scripts/generate-category-index.mjs",
+    "generate:prices": "node scripts/generate-item-price-index.mjs",
+    "generate:variants": "node scripts/generate-item-variant-index.mjs",
+    "generate:wowhead-cache": "node scripts/generate-wowhead-cache-asset.mjs",
+    "generate:levels": "node scripts/generate-item-levels.mjs",
+    "generate:fallback-levels": "node scripts/generate-fallback-levels.mjs",
+    "generate:tooltip-assets": "node scripts/generate-tooltip-assets.mjs",
+    "generate:tooltips": "node scripts/generate-tooltip-index.mjs",
+    "generate:locales": "node scripts/generate-all-locales.mjs",
+    "generate:dyn-known": "node scripts/generate-dynamic-known.mjs",
+    "generate:search-prices": "node scripts/augment-search-from-prices.mjs",
+    "repair:icons": "node scripts/repair-search-icons.mjs",
+    "upload:cache": "node scripts/upload-cache.mjs",
+    "upload:prices": "node scripts/upload-dir.mjs \"%TEMP%\\opencode\\item-price-index\" ec-items",
+    "upload:variants": "node scripts/upload-dir.mjs \"%TEMP%\\opencode\\item-variant-index\" ec-items",
+    "fetch:snapshots": "node scripts/fetch-live-snapshots.mjs",
+    "refresh:prices": "node scripts/refresh-derived.mjs",
+    "verify": "node scripts/verify-routes.mjs",
+    "smoke": "node scripts/smoke-deployed.mjs",
+    "smoke:miss": "node scripts/smoke-cache-miss.mjs",
+    "check:r2": "node scripts/check-critical.mjs",
+    "check:assets": "node scripts/check-wowhead-assets.mjs",
+    "check:overlays": "node scripts/check-live-overlays.mjs",
+    "check:commodities": "node scripts/check-commodities.mjs",
+    "purge:legacy": "node scripts/purge-legacy-r2.mjs --apply",
+    "warm:edge": "node scripts/warm-edge-cache.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261127.1": true
+  }
+}

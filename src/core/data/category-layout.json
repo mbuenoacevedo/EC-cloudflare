@@ -1,0 +1,80 @@
+{
+  "_note": "Estructura local del árbol de navegación. Los nombres de clases y subclases vienen de /data/wow/item-class de Blizzard; los agrupadores, ranuras y tipos de mascota usan claves de category-labels.json.",
+  "classOrder": [2, 4, 1, 3, 8, 0, 16, 7, 9, 19, 20, 17, 12, 15, 18],
+  "detailColumns": {
+    "2": { "prop": "itemLevel", "name": "iLvl" },
+    "4": { "prop": "itemLevel", "name": "iLvl" },
+    "1": { "prop": "slots", "name": "Slots" },
+    "3": { "prop": "itemLevel", "name": "iLvl" },
+    "8": { "prop": "itemLevel", "name": "iLvl" },
+    "0": { "prop": "reqLevel", "name": "Level" },
+    "9": { "prop": "skill", "name": "Skill" },
+    "19": { "prop": "itemLevel", "name": "iLvl" }
+  },
+  "simpleSubclasses": {
+    "1": [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "3": [11, 0, 1, 2, 3, 5, 6, 7, 8, 9, 10],
+    "8": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "0": [0, 1, 2, 3, 5, 7, 9, 12, 8],
+    "16": [1, 2, 3, 4, 5, 7, 8, 9, 11, 6, 10, 12],
+    "7": [5, 6, 7, 8, 9, 12, 16, 4, 1, 10, 18, 19, 11],
+    "9": [1, 2, 3, 4, 6, 8, 10, 11, 5, 7, 9, 0],
+    "20": [0, 1],
+    "15": [0, 1, 3, 4, 5, 6]
+  },
+  "weaponGroups": [
+    { "labelKey": "oneHand", "subclasses": [0, 4, 7, 9, 15, 13, 19], "tertiaries": true },
+    { "labelKey": "twoHand", "subclasses": [1, 5, 8, 6, 10], "tertiaries": true },
+    { "labelKey": "ranged", "subclasses": [2, 18, 3, 16], "tertiaries": true },
+    { "labelKey": "misc", "subclasses": [20, 14] }
+  ],
+  "armor": [
+    { "subclass": 4, "slotKeys": ["head", "shoulder", "chest", "waist", "legs", "feet", "wrist", "hands"], "tertiaries": true },
+    { "subclass": 3, "slotKeys": ["head", "shoulder", "chest", "waist", "legs", "feet", "wrist", "hands"], "tertiaries": true },
+    { "subclass": 2, "slotKeys": ["head", "shoulder", "chest", "waist", "legs", "feet", "wrist", "hands"], "tertiaries": true },
+    { "subclass": 1, "slotKeys": ["head", "shoulder", "chest", "waist", "legs", "feet", "wrist", "hands"], "tertiaries": true },
+    { "subclass": 0, "slotKeys": ["neck", "cloak", "finger", "trinket", "holdable", "shields", "shirt", "head"], "tertiaries": true },
+    { "subclass": 5, "slotKeys": [] }
+  ],
+  "professions": [12, 6, 1, 11, 2, 0, 7, 8, 5, 3, 10, 4, 9],
+  "tertiaries": [
+    { "labelKey": "speed", "bonusStat": 61 },
+    { "labelKey": "leech", "bonusStat": 62 },
+    { "labelKey": "avoidance", "bonusStat": 63 },
+    { "labelKey": "indestructible", "bonusStat": 64 }
+  ],
+  "slots": [
+    { "key": "head", "codes": [1] },
+    { "key": "shoulder", "codes": [3] },
+    { "key": "chest", "codes": [5, 20] },
+    { "key": "waist", "codes": [6] },
+    { "key": "legs", "codes": [7] },
+    { "key": "feet", "codes": [8] },
+    { "key": "wrist", "codes": [9] },
+    { "key": "hands", "codes": [10] },
+    { "key": "neck", "codes": [2] },
+    { "key": "cloak", "codes": [16] },
+    { "key": "finger", "codes": [11] },
+    { "key": "trinket", "codes": [12] },
+    { "key": "holdable", "codes": [23] },
+    { "key": "shields", "codes": [14] },
+    { "key": "shirt", "codes": [4] }
+  ],
+  "professionSlots": [
+    { "key": "tools", "codes": [29] },
+    { "key": "accessories", "codes": [30] }
+  ],
+  "petTypes": [
+    { "type": 0, "labelKey": "humanoid" },
+    { "type": 1, "labelKey": "dragonkin" },
+    { "type": 2, "labelKey": "flying" },
+    { "type": 3, "labelKey": "undead" },
+    { "type": 4, "labelKey": "critter" },
+    { "type": 5, "labelKey": "magic" },
+    { "type": 6, "labelKey": "elemental" },
+    { "type": 7, "labelKey": "beast" },
+    { "type": 8, "labelKey": "aquatic" },
+    { "type": 9, "labelKey": "mechanical" },
+    { "labelKey": "companionPets" }
+  ]
+}

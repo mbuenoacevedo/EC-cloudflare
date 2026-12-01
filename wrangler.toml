@@ -1,0 +1,29 @@
+name = "ec-cloudflare"
+main = "src/worker.js"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./web/"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+BLIZZARD_REGION = "us"
+BLIZZARD_LOCALE = "es_ES"
+CRON_BATCH = "3"
+
+[[r2_buckets]]
+binding = "SNAPSHOTS"
+bucket_name = "ec-snapshots"
+
+[[r2_buckets]]
+binding = "ITEMS"
+bucket_name = "ec-items"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "7986d5b9741440deaefc059bf49d5bdc"
+
+[triggers]
+# Un lote de 3 reinos y un paso de commodities por invocación.
+crons = ["* * * * *"]
