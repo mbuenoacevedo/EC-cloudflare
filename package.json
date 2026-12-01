@@ -23,6 +23,7 @@
     "generate:dyn-known": "node scripts/generate-dynamic-known.mjs",
     "generate:search-prices": "node scripts/augment-search-from-prices.mjs",
     "repair:icons": "node scripts/repair-search-icons.mjs",
+    "repair:levels": "node scripts/repair-static-levels.mjs",
     "upload:cache": "node scripts/upload-cache.mjs",
     "upload:prices": "node scripts/upload-dir.mjs \"%TEMP%\\opencode\\item-price-index\" ec-items",
     "upload:variants": "node scripts/upload-dir.mjs \"%TEMP%\\opencode\\item-variant-index\" ec-items",

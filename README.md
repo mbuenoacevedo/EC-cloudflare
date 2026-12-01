@@ -82,6 +82,7 @@ npm run generate:levels    # asset único item -> niveles reales para listas (26
 npm run generate:fallback-levels # item -> nivel del tooltip de Blizzard (296 KB)
 npm run generate:tooltips  # tooltips de Wowhead precalculados (respaldo)
 npm run repair:icons       # corrige iconos vacíos/404 en los 11 índices de búsqueda
+npm run repair:levels      # alinea iLvls estáticos con gemas, subastas y tooltips canónicos
 npm run generate:locales   # índices de los 8 idiomas sin metadatos locales
 npm run generate:search-prices # añade al índice los objetos que sí tienen subastas
 npm run upload:cache       # sube las cachés locales de EC a R2 (reanudable)
@@ -113,6 +114,16 @@ Ocaso, que se subasta a 73/89; 545 en la Cayada de habitante de las zonas
 profundas, que se subasta a 35/36). Después ejecuta `generate:levels` y
 `generate:fallback-levels`, y vuelve a subir `itemvar_*` y `realmvar_*` con
 `UPLOAD_OVERWRITE=1`.
+
+Los índices estáticos (`searchindex_*` y sus cubos `name/`, `cat/` y
+`localize_*`) se generaron desde `/data/wow/search`, que todavía devuelve el
+nivel de la expansión para gemas y objetos antiguos (580 en una gema que se
+subasta a 80, 577 en la Colección de la Luna Negra, 28 en un objeto que se
+subasta a 13). `repair:levels` reescribe solo esos niveles ya presentes con la
+misma prioridad que la API: gemas → `gem-levels.json`; objetos con subastas →
+nivel real más bajo de `item-levels.json`; resto → `fallback-levels.json`.
+También corrige `itemLevel` y `itemLevelText` en `meta/` para que la ficha y el
+tooltip no contradigan a las sugerencias.
 
 Los detalles de objeto pueden servirse desde una ficha `itemdetail:v6` ya
 calculada; si no existe (lo habitual, porque incluiría precios congelados), se
