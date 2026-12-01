@@ -1230,7 +1230,11 @@ function localSuggestions(query, index) {
     const matches = [];
     for (const row of rows) {
       const normalized = row[2];
-      if (!normalized || seen.has(normalized)) continue;
+      // Igual que en el Worker: el mismo nombre puede pertenecer a un objeto
+      // antiguo y a uno nuevo del parche. La clave incluye el ID para que el
+      // objeto nuevo no quede oculto tras el antiguo.
+      const key = `${row[0]}|${normalized}`;
+      if (!normalized || seen.has(key)) continue;
       let found = true;
       for (let i = 0; i < expressions.length; i += 1) {
         if (!expressions[i].test(normalized) && !normalized.includes(tokens[i])) {
@@ -1241,7 +1245,7 @@ function localSuggestions(query, index) {
       if (!found) continue;
       const rank = suggestionRank(text, normalized);
       if (rank > 4) continue;
-      seen.add(normalized);
+      seen.add(key);
       matches.push({ row, rank });
     }
     matches.sort((a, b) => a.rank - b.rank

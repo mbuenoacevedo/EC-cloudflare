@@ -61,7 +61,11 @@ function rankRows(rows, expressions, tokens, locale, limit) {
   const matches = [];
   for (const row of rows) {
     const normalized = row[2];
-    if (!normalized || seen.has(normalized)) continue;
+    // Un objeto de un parche puede reutilizar el nombre de uno antiguo (por
+    // ejemplo 90795 y 62082 en coreano). Deduplicar solo por nombre ocultaba
+    // el objeto nuevo, así que la clave incluye el ID.
+    const key = `${row[0]}|${normalized}`;
+    if (!normalized || seen.has(key)) continue;
     let found = true;
     for (let index = 0; index < expressions.length; index += 1) {
       if (!expressions[index].test(normalized) && !normalized.includes(tokens[index])) {
@@ -72,7 +76,7 @@ function rankRows(rows, expressions, tokens, locale, limit) {
     if (!found) continue;
     const rank = suggestionRank(tokens.join(' '), normalized);
     if (rank > 4) continue;
-    seen.add(normalized);
+    seen.add(key);
     matches.push({ row, rank });
   }
   matches.sort((a, b) => a.rank - b.rank
