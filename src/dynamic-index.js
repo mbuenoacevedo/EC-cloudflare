@@ -243,6 +243,7 @@ export async function prepareCronIndexer(env) {
     failedIds: new Set((state.failed || []).map(queueId)),
     dirty: false,
     activeDirty: false,
+    pendingMarketSeeds: [],
   };
 }
 
@@ -368,8 +369,9 @@ export async function finishCronIndexer(env, indexer, realms) {
     await saveActiveItems(env, indexer.activeIds);
     indexer.activeDirty = false;
   }
+  const seeded = await flushPendingMarketSeeds(env, indexer);
   const market = await updateDynamicMarket(env, realms, indexer);
-  if (indexer.dirty || market) {
+  if (indexer.dirty || seeded || market) {
     await saveIndexState(env, indexer.state);
     indexer.dirty = false;
   }
@@ -563,6 +565,40 @@ async function seedMarket(env, entry) {
   marketCache.delete(bucket);
 }
 
+async function flushPendingMarketSeeds(env, indexer) {
+  const pending = indexer.pendingMarketSeeds || [];
+  if (!pending.length) return false;
+  indexer.pendingMarketSeeds = [];
+  const byBucket = new Map();
+  for (const entry of pending) {
+    const id = Number(entry.id);
+    if (!Number.isFinite(id) || id <= 0 || !entry.realmId) continue;
+    if (!Array.isArray(entry.price) && !(entry.variants || []).length) continue;
+    const bucket = id % MARKET_BUCKETS;
+    if (!byBucket.has(bucket)) byBucket.set(bucket, []);
+    byBucket.get(bucket).push(entry);
+  }
+  for (const [bucket, entries] of byBucket) {
+    const key = marketKey(bucket);
+    const data = await r2GetJson(env.ITEMS, key) || { prices: {}, variants: {} };
+    data.prices ||= {};
+    data.variants ||= {};
+    for (const entry of entries) {
+      const id = Number(entry.id);
+      if (Array.isArray(entry.price)) {
+        (data.prices[id] ||= {})[entry.realmId] = entry.price.slice(0, 5);
+      }
+      if ((entry.variants || []).length) {
+        (data.variants[id] ||= {})[entry.realmId] = entry.variants;
+      }
+    }
+    data.builtAt = new Date().toISOString();
+    await r2PutJson(env.ITEMS, key, data);
+    marketCache.delete(bucket);
+  }
+  return true;
+}
+
 function removeQueueEntry(state, entry) {
   const key = queueId(entry);
   state.queue = (state.queue || []).filter((value) => queueId(value) !== key);
@@ -590,7 +626,12 @@ async function completeItem(env, indexer, entry) {
   }
   removeQueueEntry(indexer.state, entry);
   indexer.queueIds.delete(queueId(entry));
-  await seedMarket(env, entry);
+  indexer.pendingMarketSeeds.push({
+    id,
+    realmId: entry.realmId,
+    price: entry.price,
+    variants: entry.variants,
+  });
   indexer.state.indexedItems = Number(indexer.state.indexedItems || 0) + 1;
   indexer.state.lastItemAt = new Date().toISOString();
   indexer.state.lastError = null;
