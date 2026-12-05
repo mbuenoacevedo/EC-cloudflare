@@ -4,9 +4,10 @@ name: Refrescar precios
 # del plan Free. GitHub Actions ejecuta el mismo pipeline sin ese límite.
 on:
   schedule:
-    # Cada 30 minutos. GitHub puede retrasarlo unos minutos en horas punta,
-    # pero el aviso de actualización queda siempre por debajo de 1 hora.
-    - cron: '*/30 * * * *'
+    # Cada 30 minutos, desplazado de :00/:30 porque GitHub retrasa los cron
+    # que coinciden con el inicio de hora. El aviso de actualización queda
+    # siempre por debajo de 1 hora.
+    - cron: '7,37 * * * *'
     # Keepalive mensual: GitHub desactiva los cron tras 60 días sin actividad
     # en el repositorio. Un commit al mes los mantiene activos.
     - cron: '17 4 1 * *'
