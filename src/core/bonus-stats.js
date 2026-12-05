@@ -2,7 +2,7 @@
 // y valor 61..64 corresponden a estadísticas terciarias.
 // 61 = Velocidad, 62 = Robo de vida, 63 = Evasión, 64 = Indestructible.
 // Dataset pequeño: se importa como JSON, sin pasar por el loader lazy.
-import data from './data/bonus-to-stats.json';
+import data from './data/bonus-to-stats.json' with { type: 'json' };
 
 const { mapping: bonusToStats } = data;
 

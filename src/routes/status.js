@@ -47,13 +47,16 @@ export async function handleStatus(request, env) {
     auctionCacheSeconds: config.auctionCacheSeconds,
     // El aviso de la página debe reflejar el refresco completo de precios y
     // objetos, no el latido del cron que solo superpone subastas vivas.
-    priceIndexBuiltAt: indexBuiltAt || assetBuiltAt || null,
+    // `lastCycleAt` cubre el caso de que el pipeline externo no pueda escribir
+    // en KV: el estado de R2 ya guarda la fecha del último ciclo completo.
+    priceIndexBuiltAt: indexBuiltAt || state?.lastCycleAt || assetBuiltAt || null,
     cachedRealms: refreshed,
     warmup: {
       running: false,
       refreshed,
       total,
-      lastFinishedAt: lastUpdatedAt || indexBuiltAt || assetBuiltAt || null,
+      lastFinishedAt: lastUpdatedAt || indexBuiltAt || state?.lastCycleAt
+        || assetBuiltAt || null,
       cycleRefreshed: Number(state?.cycleRefreshed || 0),
       lastCycleAt: state?.lastCycleAt || null,
       error: warmupError || null,

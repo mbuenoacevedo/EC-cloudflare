@@ -1,0 +1,66 @@
+name: Refrescar precios
+
+# El cron del Worker se retiró porque una invocación superaba el límite de CPU
+# del plan Free. GitHub Actions ejecuta el mismo pipeline sin ese límite.
+on:
+  schedule:
+    # Cada 30 minutos. GitHub puede retrasarlo unos minutos en horas punta,
+    # pero el aviso de actualización queda siempre por debajo de 1 hora.
+    - cron: '*/30 * * * *'
+    # Keepalive mensual: GitHub desactiva los cron tras 60 días sin actividad
+    # en el repositorio. Un commit al mes los mantiene activos.
+    - cron: '17 4 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    # La expresión mensual solo ejecuta el job de keepalive.
+    if: github.event_name != 'schedule' || github.event.schedule != '17 4 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # El script solo usa módulos nativos de Node y código del repositorio,
+      # así que no necesita instalar dependencias.
+      - name: Refrescar precios en R2
+        run: node scripts/actions-refresh.mjs
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Origen de los assets generados (item levels, caché Wowhead...).
+          # Se puede sobrescribir con la variable de repositorio EC_ASSETS_URL.
+          EC_ASSETS_URL: "${{ vars.EC_ASSETS_URL || 'https://ec-cloudflare.m-buenoacevedo.workers.dev' }}"
+
+  keepalive:
+    if: github.event_name == 'schedule' && github.event.schedule == '17 4 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Registrar actividad
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > .github/last-keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/last-keepalive
+          git commit -m "chore: keepalive de GitHub Actions"
+          git push

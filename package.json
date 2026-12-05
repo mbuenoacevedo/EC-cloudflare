@@ -29,6 +29,7 @@
     "upload:variants": "node scripts/upload-dir.mjs \"%TEMP%\\opencode\\item-variant-index\" ec-items",
     "fetch:snapshots": "node scripts/fetch-live-snapshots.mjs",
     "refresh:prices": "node scripts/refresh-derived.mjs",
+    "actions:refresh": "node scripts/actions-refresh.mjs",
     "verify": "node scripts/verify-routes.mjs",
     "smoke": "node scripts/smoke-deployed.mjs",
     "smoke:miss": "node scripts/smoke-cache-miss.mjs",

@@ -24,6 +24,8 @@ bucket_name = "ec-items"
 binding = "STATE"
 id = "7986d5b9741440deaefc059bf49d5bdc"
 
-[triggers]
-# Un lote de 3 reinos y un paso de commodities por invocación.
-crons = ["* * * * *"]
+# El cron del Worker se retiró: cada invocación superaba el límite de CPU del
+# plan Free. El refresco corre en GitHub Actions cada 30 minutos
+# (`.github/workflows/refresh-prices.yml`) y escribe en R2/KV con la API REST.
+# [triggers]
+# crons = ["* * * * *"]

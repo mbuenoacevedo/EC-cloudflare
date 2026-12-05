@@ -1,5 +1,5 @@
-import legacyBonuses from './data/legacy-level-bonuses.json';
-import gems from './data/gem-levels.json';
+import legacyBonuses from './data/legacy-level-bonuses.json' with { type: 'json' };
+import gems from './data/gem-levels.json' with { type: 'json' };
 import * as wowheadLevels from './wowhead-levels.js';
 import * as shatariLevels from './shatari-levels.js';
 
